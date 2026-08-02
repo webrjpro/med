@@ -1,0 +1,341 @@
+/*
+ * MedDoc Smart — adaptação responsiva
+ * Copyright (c) 2026 Carlos Antonio de Oliveira Piquet.
+ * Licença proprietária: consulte LICENSE.md.
+ */
+
+@media (min-width: 1600px) {
+  .header-inner,
+  .page-container {
+    width: min(1440px, calc(100% - 72px));
+  }
+  .generator-layout {
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 20px;
+  }
+  .document-options {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 1440px) {
+  .header-inner,
+  .page-container {
+    width: min(1280px, calc(100% - 34px));
+  }
+}
+
+@media (max-width: 1366px) {
+  .page-container {
+    padding-top: 25px;
+  }
+  .page-heading {
+    margin-bottom: 17px;
+  }
+  .document-picker,
+  .form-section {
+    padding: 17px;
+  }
+  .document-option {
+    padding: 9px;
+  }
+  .generator-layout {
+    grid-template-columns: minmax(0, 1fr) 285px;
+  }
+}
+
+@media (max-width: 1100px) {
+  .professional-tools {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .tools-heading {
+    grid-column: 1 / -1;
+  }
+  .document-options {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .exam-catalog {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 1024px) {
+  .generator-layout {
+    grid-template-columns: 1fr;
+  }
+  .session-panel {
+    position: static;
+    grid-template-columns: 1fr 1fr;
+  }
+  .trust-card {
+    min-height: 100%;
+  }
+  .session-card {
+    grid-row: span 2;
+  }
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .span-3 {
+    grid-column: 1 / -1;
+  }
+  .span-2 {
+    grid-column: span 1;
+  }
+  .logo-field.span-3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .site-header {
+    height: 64px;
+  }
+  .header-inner,
+  .page-container {
+    width: calc(100% - 24px);
+  }
+  .privacy-status {
+    display: none;
+  }
+  .expiry {
+    display: none;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .header-new-client {
+    padding-inline: 10px;
+  }
+  .brand small {
+    display: none;
+  }
+  .page-container {
+    padding: 22px 0 40px;
+  }
+  .page-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .security-promise {
+    width: 100%;
+  }
+  .privacy-banner {
+    align-items: flex-start;
+  }
+  .privacy-banner button {
+    display: none;
+  }
+  .professional-tools {
+    grid-template-columns: 1fr;
+  }
+  .tools-heading {
+    grid-column: auto;
+  }
+  .document-options {
+    grid-template-columns: 1fr 1fr;
+  }
+  .generator-layout {
+    gap: 12px;
+  }
+  .form-column {
+    gap: 12px;
+  }
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .span-2,
+  .span-3 {
+    grid-column: auto;
+  }
+  .section-title {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .section-required {
+    width: 100%;
+    margin-left: 39px;
+  }
+  .multi-select-hint {
+    margin-left: 39px;
+  }
+  .count-badge {
+    margin-left: 39px;
+  }
+  .exam-catalog {
+    grid-template-columns: 1fr;
+    max-height: 300px;
+  }
+  .consent-panel {
+    grid-template-columns: 1fr;
+  }
+  .assist-tools {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+  .assist-tools .button {
+    flex: 1;
+  }
+  .assist-tools > span {
+    width: 100%;
+  }
+  .session-panel {
+    grid-template-columns: 1fr;
+  }
+  .site-footer {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .site-footer p {
+    margin: 0;
+  }
+  .preview-body {
+    grid-template-columns: 1fr;
+  }
+  .preview-checklist {
+    display: none;
+  }
+  .paper-viewport {
+    padding: 12px;
+  }
+  .document-pages {
+    justify-items: center;
+    gap: 0;
+  }
+  .document-paper {
+    transform: scale(0.7);
+    margin-bottom: -89mm;
+  }
+  .preview-footer span {
+    display: none;
+  }
+  .preview-footer > div,
+  .preview-footer > .button {
+    flex: 1;
+  }
+  .preview-footer .button {
+    width: 100%;
+  }
+  .condition-search > div {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .lookup-status {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .product-facts {
+    grid-template-columns: 1fr;
+  }
+  .drug-reference-list {
+    grid-template-columns: 1fr;
+  }
+  .therapeutic-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .therapeutic-toolbar input {
+    width: 100%;
+  }
+  .calculator-grid,
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+  .med-calc-context {
+    grid-template-columns: 1fr;
+  }
+  .calculation-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .calculation-values {
+    grid-template-columns: 1fr;
+  }
+  .calculation-value {
+    border-right: 0;
+    border-bottom: 1px solid #dbe4f2;
+  }
+  .calculation-value:last-child {
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-link {
+    display: none;
+  }
+  .install-app-button:not([hidden]) {
+    display: inline-flex;
+    padding-inline: 8px;
+  }
+  .header-new-client {
+    min-height: 32px;
+    padding: 7px 9px;
+    font-size: 0.58rem;
+  }
+  .page-heading h1 {
+    font-size: 1.65rem;
+  }
+  .document-options {
+    grid-template-columns: 1fr;
+  }
+  .document-option {
+    min-height: 66px;
+  }
+  .document-picker,
+  .form-section {
+    padding: 14px;
+  }
+  .inline-add {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .inline-add .button {
+    width: 100%;
+  }
+  .med-search-wrap {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .med-search-wrap input,
+  .med-info-button {
+    border: 1px solid var(--line-strong);
+    border-radius: 9px;
+  }
+  .med-info-button {
+    min-height: 35px;
+    justify-content: center;
+  }
+  .preview-header p,
+  .ready-badge {
+    display: none;
+  }
+  .preview-footer {
+    gap: 8px;
+  }
+  .preview-footer > div .button,
+  .preview-footer > .button {
+    padding-inline: 8px;
+    font-size: 0.56rem;
+  }
+  .document-paper {
+    transform: scale(0.46);
+    margin-bottom: -160mm;
+  }
+  .modal-footer {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .modal-footer .button {
+    width: 100%;
+  }
+  .calc-tabs {
+    flex-direction: column;
+  }
+  .calculation-grid {
+    grid-template-columns: 1fr;
+  }
+  .calculate-button {
+    width: 100%;
+  }
+}

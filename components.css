@@ -1,0 +1,979 @@
+/*
+ * MedDoc Smart — modais e componentes avançados
+ * Copyright (c) 2026 Carlos Antonio de Oliveira Piquet.
+ * Licença proprietária: consulte LICENSE.md.
+ */
+
+.info-modal,
+.legal-modal,
+.privacy-modal,
+.therapeutic-modal,
+.calculator-modal,
+.med-calc-modal {
+  width: min(680px, calc(100vw - 26px));
+  max-height: calc(100vh - 26px);
+  border-radius: 17px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.legal-modal {
+  width: min(760px, calc(100vw - 26px));
+}
+.therapeutic-modal {
+  width: min(880px, calc(100vw - 26px));
+}
+.calculator-modal {
+  width: min(760px, calc(100vw - 26px));
+}
+.med-calc-modal {
+  width: min(920px, calc(100vw - 26px));
+}
+.modal-shell {
+  max-height: calc(100vh - 26px);
+  display: flex;
+  flex-direction: column;
+}
+.modal-header {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.modal-content {
+  overflow-y: auto;
+  padding: 18px;
+}
+.api-search {
+  height: 43px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 0 5px 0 11px;
+}
+.api-search svg {
+  width: 16px;
+  color: var(--muted);
+}
+.api-search input {
+  height: auto;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  padding: 0;
+  box-shadow: none;
+}
+.api-search .button {
+  min-height: 33px;
+}
+.api-privacy {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 10px 0 14px;
+  color: var(--muted);
+  font-size: 0.54rem;
+}
+.api-privacy svg {
+  width: 13px;
+  color: var(--green);
+}
+.drug-result {
+  padding: 15px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+.drug-result header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+}
+.drug-result header > span {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+.drug-result header strong {
+  display: block;
+  font-size: 0.75rem;
+}
+.drug-result header small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.56rem;
+}
+.drug-section {
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+.drug-section h3 {
+  margin: 0 0 6px;
+  font-size: 0.63rem;
+}
+.drug-section p,
+.drug-section li {
+  color: var(--ink-soft);
+  font-size: 0.59rem;
+  line-height: 1.55;
+}
+.drug-section p {
+  margin: 0;
+}
+.drug-section ul {
+  margin: 0;
+  padding-left: 17px;
+}
+.drug-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.51rem;
+}
+.drug-source a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 750;
+}
+.product-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  margin: 0 0 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--line);
+}
+.product-facts > div {
+  min-width: 0;
+  padding: 10px 11px;
+  background: #fff;
+}
+.product-facts dt {
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.49rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.product-facts dd {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.59rem;
+  font-weight: 720;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.publication-date {
+  margin: 0 0 11px;
+  color: var(--muted);
+  font-size: 0.51rem;
+}
+.product-safety-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+  padding: 10px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  color: #674d13;
+}
+.product-safety-note svg {
+  width: 16px;
+  flex: 0 0 auto;
+}
+.product-safety-note p {
+  margin: 0;
+  font-size: 0.54rem;
+  line-height: 1.5;
+}
+.product-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.product-actions .button {
+  flex: 1 1 150px;
+}
+.loading-state,
+.empty-state {
+  padding: 30px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.6rem;
+}
+
+.professional-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 15px;
+  padding: 11px 12px;
+  border: 1px solid #edd49a;
+  border-radius: 10px;
+  background: var(--amber-soft);
+  color: #715521;
+}
+.professional-warning > svg {
+  width: 17px;
+  flex: 0 0 auto;
+}
+.professional-warning strong {
+  display: block;
+  font-size: 0.61rem;
+}
+.professional-warning p {
+  margin: 4px 0 0;
+  font-size: 0.53rem;
+  line-height: 1.5;
+}
+.condition-search {
+  margin-bottom: 15px;
+}
+.condition-search > div {
+  display: flex;
+  gap: 7px;
+}
+.condition-search > small {
+  color: var(--muted);
+  font-size: 0.5rem;
+  font-weight: 500;
+}
+.condition-search input {
+  flex: 1;
+}
+.lookup-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: -3px 0 12px;
+}
+.lookup-status > a {
+  color: var(--primary);
+  font-size: 0.52rem;
+  font-weight: 750;
+  text-decoration: none;
+}
+.provider-badge {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.49rem;
+  font-weight: 800;
+}
+.provider-badge[data-state='success'] {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.provider-badge[data-state='warning'] {
+  background: var(--amber-soft);
+  color: #7a5709;
+}
+.medication-result-list {
+  grid-template-columns: 1fr;
+  max-height: 380px;
+}
+.medication-result-list .drug-reference {
+  min-height: 52px;
+}
+.source-chip {
+  margin-left: auto;
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #eef2f7;
+  color: var(--muted);
+  font-size: 0.44rem;
+  font-style: normal;
+  font-weight: 850;
+  letter-spacing: 0.04em;
+}
+.source-chip.is-official {
+  background: var(--green-soft);
+  color: var(--green);
+}
+.medication-result-list .drug-reference > svg {
+  margin-left: 0;
+}
+.therapeutic-results {
+  min-height: 170px;
+}
+.condition-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px;
+  border: 1px solid #d5e2f6;
+  border-radius: 10px;
+  background: #f4f8ff;
+}
+.condition-summary strong {
+  display: block;
+  font-size: 0.68rem;
+}
+.condition-summary small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 0.53rem;
+}
+.condition-summary span {
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: #fff;
+  color: var(--primary);
+  font-size: 0.5rem;
+  font-weight: 800;
+}
+.therapeutic-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 14px 0 8px;
+}
+.therapeutic-toolbar p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.53rem;
+}
+.therapeutic-toolbar input {
+  width: 210px;
+  height: 34px;
+  font-size: 0.6rem;
+}
+.drug-reference-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+  max-height: 340px;
+  overflow-y: auto;
+  padding: 1px;
+}
+.drug-reference-list.medication-result-list {
+  grid-template-columns: 1fr;
+  max-height: 380px;
+}
+.drug-reference {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  padding: 9px;
+  text-align: left;
+}
+.drug-reference:hover {
+  border-color: #bccded;
+  background: var(--surface-soft);
+}
+.drug-reference > span:first-child {
+  width: 29px;
+  height: 29px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: var(--violet-soft);
+  color: var(--violet);
+}
+.drug-reference svg {
+  width: 14px;
+}
+.drug-reference > span:nth-child(2) {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.drug-reference strong,
+.drug-reference small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drug-reference strong {
+  font-size: 0.58rem;
+}
+.drug-reference small {
+  color: var(--muted);
+  font-size: 0.49rem;
+}
+.drug-reference > svg {
+  width: 12px;
+  margin-left: auto;
+  color: var(--muted-light);
+}
+.therapeutic-source {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.49rem;
+  line-height: 1.45;
+}
+.calculator-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 11px;
+  align-items: end;
+}
+.calculator-results {
+  margin-top: 16px;
+}
+.result-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+.result-card {
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+}
+.result-card small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.52rem;
+}
+.result-card strong {
+  display: block;
+  margin: 6px 0 3px;
+  font-size: 1.2rem;
+  letter-spacing: -0.03em;
+}
+.result-card strong span {
+  margin-left: 2px;
+  color: var(--muted);
+  font-size: 0.58rem;
+}
+.result-card p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.52rem;
+  line-height: 1.4;
+}
+.result-card.primary-result {
+  border-color: #c6d7f6;
+  background: var(--primary-soft);
+}
+.result-card.primary-result strong {
+  color: var(--primary-strong);
+}
+.calculator-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 9px;
+  background: #f4f7fa;
+  color: var(--muted);
+}
+.calculator-note svg {
+  width: 15px;
+  flex: 0 0 auto;
+  color: var(--primary);
+}
+.calculator-note p {
+  margin: 0;
+  font-size: 0.51rem;
+  line-height: 1.5;
+}
+.critical-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-bottom: 13px;
+  padding: 11px 12px;
+  border: 1px solid #efc4ca;
+  border-radius: 10px;
+  background: var(--red-soft);
+  color: #823c46;
+}
+.critical-warning > svg {
+  width: 18px;
+  flex: 0 0 auto;
+  color: var(--red);
+}
+.critical-warning strong {
+  display: block;
+  font-size: 0.62rem;
+}
+.critical-warning p {
+  margin: 4px 0 0;
+  font-size: 0.53rem;
+  line-height: 1.5;
+}
+.calc-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #f0f3f7;
+}
+.calc-tabs button {
+  flex: 1;
+  min-height: 34px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.57rem;
+  font-weight: 750;
+}
+.calc-tabs button.is-active {
+  background: #fff;
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+.med-calc-context {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 13px 0;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--line);
+}
+.calc-form {
+  display: none;
+}
+.calc-form.is-visible {
+  display: block;
+  animation: reveal 0.18s ease;
+}
+.calculation-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.input-with-select {
+  display: grid;
+  grid-template-columns: 1fr 72px;
+}
+.input-with-select input {
+  min-width: 0;
+  border-radius: 9px 0 0 9px;
+}
+.input-with-select select {
+  border-left: 0;
+  border-radius: 0 9px 9px 0;
+  padding-inline: 7px;
+}
+.calculation-confirm {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 13px 0 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink-soft);
+  line-height: 1.4;
+}
+.calculation-confirm input {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+  padding: 0;
+  accent-color: var(--primary);
+}
+.calculate-button {
+  min-width: 205px;
+}
+.med-calc-result {
+  margin-top: 15px;
+}
+.calculation-output {
+  border: 1px solid #cbdaf4;
+  border-radius: 11px;
+  background: #f5f8fe;
+  overflow: hidden;
+}
+.calculation-output.is-blocked {
+  border-color: #efc2c8;
+  background: #fff7f8;
+}
+.calculation-output > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 13px;
+  border-bottom: 1px solid #dbe4f2;
+}
+.calculation-output > header strong {
+  font-size: 0.65rem;
+}
+.calculation-output > header span {
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: var(--green-soft);
+  color: var(--green);
+  font-size: 0.5rem;
+  font-weight: 800;
+}
+.calculation-output.is-blocked > header span {
+  background: var(--red-soft);
+  color: var(--red);
+}
+.calculation-values {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+.calculation-value {
+  padding: 13px;
+  border-right: 1px solid #dbe4f2;
+}
+.calculation-value:last-child {
+  border-right: 0;
+}
+.calculation-value small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.5rem;
+}
+.calculation-value strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.05rem;
+  letter-spacing: -0.02em;
+}
+.calculation-formula {
+  padding: 10px 13px;
+  border-top: 1px solid #dbe4f2;
+  background: #fff;
+  color: var(--ink-soft);
+  font-size: 0.53rem;
+  line-height: 1.5;
+}
+.calculation-formula code {
+  display: block;
+  margin-top: 5px;
+  padding: 7px;
+  border-radius: 6px;
+  background: #f2f4f7;
+  color: #3f4d61;
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 0.52rem;
+  white-space: normal;
+}
+.calculation-alert {
+  display: flex;
+  gap: 7px;
+  margin: 10px 13px 13px;
+  padding: 9px;
+  border-radius: 8px;
+  background: var(--red-soft);
+  color: var(--red);
+  font-size: 0.52rem;
+  line-height: 1.45;
+}
+.calculation-alert svg {
+  width: 14px;
+  flex: 0 0 auto;
+}
+.double-check-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  padding: 10px 13px;
+  border-top: 1px solid #dbe4f2;
+}
+.double-check-list span {
+  padding: 4px 6px;
+  border-radius: 5px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 0.48rem;
+}
+.formula-reference {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin-top: 10px;
+  color: var(--muted);
+}
+.formula-reference svg {
+  width: 15px;
+  flex: 0 0 auto;
+  color: var(--green);
+}
+.formula-reference p {
+  margin: 0;
+  font-size: 0.49rem;
+  line-height: 1.45;
+}
+
+.owner-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 1px solid #cfdef8;
+  border-radius: 11px;
+  background: #f2f7ff;
+}
+.owner-card .brand-mark {
+  flex: 0 0 auto;
+}
+.owner-card > div {
+  display: grid;
+  gap: 3px;
+}
+.owner-card small {
+  color: var(--primary);
+  font-size: 0.52rem;
+  font-weight: 850;
+  letter-spacing: 0.07em;
+}
+.owner-card strong {
+  font-size: 0.75rem;
+}
+.owner-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.55rem;
+}
+.legal-tabs {
+  display: flex;
+  gap: 3px;
+  margin-top: 15px;
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+}
+.legal-tabs button {
+  min-height: 38px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  padding: 0 11px;
+  color: var(--muted);
+  font-size: 0.59rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.legal-tabs button.is-active {
+  border-bottom-color: var(--primary);
+  color: var(--primary);
+}
+#legalText {
+  color: var(--ink-soft);
+  font-size: 0.6rem;
+  line-height: 1.6;
+}
+#legalText h3 {
+  margin: 15px 0 5px;
+  color: var(--ink);
+  font-size: 0.68rem;
+}
+#legalText p {
+  margin: 5px 0;
+}
+#legalText a {
+  color: var(--primary);
+}
+.legal-warning,
+.browser-caveat {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 10px 11px;
+  border-radius: 9px;
+  background: var(--amber-soft);
+  color: #77591f;
+  font-size: 0.54rem;
+  line-height: 1.5;
+}
+.modal-footer {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 11px 18px;
+  border-top: 1px solid var(--line);
+  background: var(--surface-soft);
+}
+.modal-footer > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.53rem;
+}
+.modal-footer svg {
+  width: 13px;
+  color: var(--green);
+}
+.privacy-explanation {
+  display: grid;
+  gap: 8px;
+}
+.privacy-explanation article {
+  display: grid;
+  grid-template-columns: 29px 1fr;
+  gap: 9px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.privacy-explanation article > span {
+  width: 27px;
+  height: 27px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.6rem;
+  font-weight: 850;
+}
+.privacy-explanation strong {
+  font-size: 0.63rem;
+}
+.privacy-explanation p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 0.55rem;
+  line-height: 1.5;
+}
+.browser-caveat {
+  background: var(--amber-soft);
+}
+.browser-caveat svg {
+  width: 15px;
+  flex: 0 0 auto;
+}
+.browser-caveat p {
+  margin: 0;
+  color: inherit;
+}
+.confirm-modal {
+  width: min(420px, calc(100vw - 26px));
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+.confirm-content {
+  padding: 27px;
+  text-align: center;
+}
+.confirm-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 13px;
+  border-radius: 14px;
+  background: var(--red-soft);
+  color: var(--red);
+}
+.confirm-content h2 {
+  margin: 0;
+  font-size: 0.92rem;
+}
+.confirm-content p {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 0.61rem;
+  line-height: 1.5;
+}
+.confirm-content > div {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.toast-region {
+  position: fixed;
+  z-index: 200;
+  right: 18px;
+  bottom: 18px;
+  width: min(350px, calc(100vw - 28px));
+  display: grid;
+  gap: 8px;
+  pointer-events: none;
+}
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  animation: toast-in 0.2s ease;
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+.toast > span {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 8px;
+  background: var(--green-soft);
+  color: var(--green);
+}
+.toast.warning > span {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.toast svg {
+  width: 14px;
+}
+.toast strong {
+  display: block;
+  font-size: 0.62rem;
+}
+.toast p {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.54rem;
+  line-height: 1.4;
+}
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: 0.2s;
+}
+.print-area {
+  display: none;
+}

@@ -1,0 +1,34 @@
+/*
+ * MedDoc Smart — impressão A4
+ * Copyright (c) 2026 Carlos Antonio de Oliveira Piquet.
+ * Licença proprietária: consulte LICENSE.md.
+ */
+
+@page {
+  size: A4;
+  margin: 0;
+}
+@media print {
+  body {
+    background: #fff !important;
+  }
+  body.is-printing > *:not(.print-area) {
+    display: none !important;
+  }
+  body.is-printing .print-area {
+    display: block !important;
+    width: 210mm;
+  }
+  body.is-printing .document-paper {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0;
+    padding: 16mm 17mm 18mm;
+    box-shadow: none;
+    transform: none;
+    page-break-after: always;
+  }
+  body.is-printing .document-paper:last-child {
+    page-break-after: auto;
+  }
+}

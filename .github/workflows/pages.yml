@@ -1,0 +1,73 @@
+name: Publicar MedDoc Smart
+
+on:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '17 7 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter o projeto
+        uses: actions/checkout@v6
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Auditar aplicação
+        run: |
+          node --check reference-data.js
+          node --check clinical-tools.js
+          node --check app.js
+          node --check pwa.js
+          node --check sw.js
+          node --check scripts/build-anvisa-catalog.mjs
+          node --check scripts/audit-project.mjs
+          node scripts/audit-project.mjs
+
+      - name: Atualizar catálogo público da Anvisa
+        run: |
+          if curl --fail --location --retry 8 --retry-all-errors --output .anvisa-medicamentos.csv \
+            https://dados.anvisa.gov.br/dados/DADOS_ABERTOS_MEDICAMENTOS.csv; then
+            node scripts/build-anvisa-catalog.mjs .anvisa-medicamentos.csv data/medicamentos
+          else
+            echo "::warning::Anvisa indisponível; publicando o último catálogo versionado."
+          fi
+
+      - name: Montar site estático
+        run: |
+          mkdir -p _site
+          cp index.html reference-data.js clinical-tools.js app.js pwa.js sw.js manifest.webmanifest favicon.svg _site/
+          cp styles.css documents.css components.css responsive.css print.css _site/
+          cp LICENSE.md PRIVACIDADE.md TERMOS_DE_USO.md _site/
+          cp -R icons _site/icons
+          cp -R data _site/data
+          touch _site/.nojekyll
+
+      - name: Enviar artefato do Pages
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
